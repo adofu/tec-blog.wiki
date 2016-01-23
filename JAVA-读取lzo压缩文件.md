@@ -1,4 +1,5 @@
-今天犯了一个愚蠢的问题，用lzo做过压缩的数据，用lzop去读，但疼痛了好一会儿。
+今天犯了一个愚蠢的问题，用lzo做过压缩的数据，用lzop去读，蛋疼了好久。简单做以记录
+
 ## lzopcode和lzocode的做个简单介绍：
 1.lzocode压缩过的文件都是以.lzo_deflate结尾,相应的加载类：（com.hadoop.compression.lzo.LzoCodec）
 2.zopcode压缩过的文件都以.lzo结尾（com.hadoop.compression.lzo.LzopCodec）
