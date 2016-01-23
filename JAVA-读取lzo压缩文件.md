@@ -22,35 +22,32 @@ static {
         codec = (CompressionCodec)ReflectionUtils.newInstance(codecClass, conf);
 }  
 
-public List<String> readFile(String dir) {
-        InputStream input = null;
-        List<String> list = new LinkedList<String>();
-        try {
-            Path path = new Path(dir);
-            FileSystem hdfs = FileSystem.get(URI.create(dir),conf); 
-            
-            //获取hdsf上文件夹下面的文件
-            FileStatus[] fileStatus = hdfs.listStatus(path);
-            //遍历文件，逐一读取内容
-            for (int i = 0; i < fileStatus.length; i++) {
-                input = hdfs.open(new Path(fileStatus[i].getPath().toString()));
-                //解压缩流
-                input = codec.createInputStream(input);
-                list.addAll(IOUtils.readLines(input,"utf8"));
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }finally{
-            try {
-                if(input != null)
-                    input.close();
-                hdfs.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            
-        }
-        return list;
-    }
+publicListreadFile(Stringdir){
+	InputStreaminput=null;
+	Listlist=newLinkedList();
+	try{
+		Pathpath=newPath(dir);
+		FileSystemhdfs=FileSystem.get(URI.create(dir),conf);
+		//获取hdsf上文件夹下面的文件
+		FileStatus[]fileStatus=hdfs.listStatus(path);
+		//遍历文件，逐一读取内容
+		for(inti=0;i
+			input=hdfs.open(newPath(fileStatus[i].getPath().toString()));
+			//解压缩流
+			input=codec.createInputStream(input);
+			list.addAll(IOUtils.readLines(input,"utf8"));
+		}
+		}catch(IOExceptione){
+			e.printStackTrace();
+		}finally{
+		try{
+			if(input!=null)
+				input.close();
+			hdfs.close();
+		}catch(IOExceptione){
+			e.printStackTrace();
+		}
+	}
+	returnlist;
+}
 ```
