@@ -18,7 +18,7 @@ static {
         String path = "/usr/local/webserver/hadoop/etc/hadoop/";  
         conf.addResource(new Path(path + "core-site.xml"));  
         conf.addResource(new Path(path + "hdfs-site.xml"));  
-//加载解压lzo的class,对应的还有lzop的class
+        //加载解压lzo的class,对应的还有lzop的class
         codecClass = Class.forName("com.hadoop.compression.lzo.LzoCodec");
         codec = (CompressionCodec)ReflectionUtils.newInstance(codecClass, conf);
 }  
