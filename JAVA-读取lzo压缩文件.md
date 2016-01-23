@@ -2,8 +2,8 @@
 
 ## lzopcode和lzocode的做个简单介绍：
 
-1.lzocode压缩过的文件都是以.lzo_deflate结尾,相应的加载类：（com.hadoop.compression.lzo.LzoCodec）
-2.zopcode压缩过的文件都以.lzo结尾（com.hadoop.compression.lzo.LzopCodec）
+* lzocode压缩过的文件都是以.lzo_deflate结尾,相应的加载类：（com.hadoop.compression.lzo.LzoCodec）
+* zopcode压缩过的文件都以.lzo结尾（com.hadoop.compression.lzo.LzopCodec）
 
 ## 读取lzocode文件
 
